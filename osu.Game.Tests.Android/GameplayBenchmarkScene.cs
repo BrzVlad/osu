@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.Runtime;
 using osu.Framework.Allocation;
 using osu.Framework.Testing.Drawables.Steps;
 using osu.Game.Rulesets.Scoring;
@@ -60,7 +61,7 @@ namespace osu.Game.Tests
                 BenchmarkLog.Line(string.Create(CultureInfo.InvariantCulture,
                     $"CASE ruleset={Ruleset.Value.ShortName} elapsed_s={measurement.Elapsed.TotalSeconds:F3} "
                     + $"gameplay_s={(Player.GameplayClockContainer.CurrentTime - gameplayTimeBefore) / 1000:F3} "
-                    + $"score_before={scoreBefore} score_after={Player.ScoreProcessor.TotalScore.Value}"));
+                    + $"score_before={scoreBefore} score_after={Player.ScoreProcessor.TotalScore.Value} gc_latency_mode={GCSettings.LatencyMode}"));
             });
             AddAssert("score advanced during measurement", () => Player.ScoreProcessor.TotalScore.Value > scoreBefore);
             AddAssert("gameplay advanced at normal speed", () =>

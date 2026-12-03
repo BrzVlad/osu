@@ -21,7 +21,7 @@ Without extras, the app starts the normal interactive test browser.
 | `FPS ts= start_ts= frames= window_ms= fps= max_ms=` | Draw-loop iterations in one window of at least 500 ms. |
 | `SLOW ts= delta_ms=` | An interval longer than 30 ms between consecutive draw-loop iterations, ending at `ts`. |
 | `PHASE ts= name=` | `started`, `warmup-start:<ruleset>`, `measure-start:<ruleset>`, `measure-end:<ruleset>`, `finished`. |
-| `CASE ruleset= elapsed_s= gameplay_s= score_before= score_after=` | Sanity data for each measured ruleset. |
+| `CASE ruleset= elapsed_s= gameplay_s= score_before= score_after= gc_latency_mode=` | Sanity data for each measured ruleset. |
 | `RESULT PASS` or `RESULT FAIL: ...` | Final status. |
 
 Phase markers are also written to the `OsuBench` EventSource (`PhaseMarker(name, timestamp)`), so `ts` values can be aligned with an EventPipe trace.
