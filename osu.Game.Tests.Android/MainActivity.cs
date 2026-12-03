@@ -1,6 +1,7 @@
 ﻿// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
+using System;
 using System.Reflection;
 using Android.App;
 using Android.Content.PM;
@@ -33,6 +34,13 @@ namespace osu.Game.Tests.Android
             {
                 RequestedOrientation = ScreenOrientation.Landscape;
                 Window!.AddFlags(WindowManagerFlags.KeepScreenOn);
+
+                // Allow unattended runs on a locked device without unlocking it.
+                if (OperatingSystem.IsAndroidVersionAtLeast(27))
+                {
+                    SetShowWhenLocked(true);
+                    SetTurnScreenOn(true);
+                }
             }
 
             // See the comment in OsuGameActivity
