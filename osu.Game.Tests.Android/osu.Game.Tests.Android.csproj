@@ -32,5 +32,8 @@
     <PackageReference Include="Bogus" Version="35.6.2" />
     <PackageReference Include="DeepEqual" Version="2.0.0" />
     <PackageReference Include="Moq" Version="4.17.2" />
+    <!-- Runtime-only transitive deps are not seen by dotnet/android main's trimmable typemap generator. -->
+    <PackageReference Include="Xamarin.AndroidX.Window" Version="1.2.0.1" />
+    <PackageReference Include="Xamarin.AndroidX.Window.Extensions.Core.Core" Version="1.0.0.4" />
   </ItemGroup>
 </Project>
